@@ -1,0 +1,937 @@
+/* --- New Light Color Palette: 
+    Primary Background: #f5f5f5 (Off-White/Light Gray)
+    Secondary Background/Cards: #ffffff (White)
+    Accent/Neon Green: #00ffc8 (Vibrant Teal/Green)
+    Text: #333333 (Dark Gray)
+    Font: 'Consolas', monospace
+*/
+
+/* Universal Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Consolas', monospace;
+    line-height: 1.6;
+    background-color: #f5f5f5;
+    /* Light Background */
+    color: #333333;
+    /* Dark Text */
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    /* Prevent horizontal scroll */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+h1,
+h2,
+h3 {
+    color: #00ffc8;
+    margin-bottom: 15px;
+}
+
+h2.section-title {
+    /* For section headings */
+    text-align: center;
+    font-size: 2.5em;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #00ffc8;
+    display: inline-block;
+    margin: 20px auto 60px;
+    width: 100%;
+    color: #333333;
+    /* Darker heading text */
+    text-shadow: 0 0 8px rgba(0, 255, 200, 0.2);
+    /* Soft shadow */
+}
+
+a {
+    color: #00ffc8;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #00e5b0;
+}
+
+/* --- Navigation Bar (Fixed for left alignment issue) --- */
+.navbar {
+    background-color: #ffffff;
+    /* White background */
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    /* Light shadow */
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.navbar .nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 2em;
+    color: #333333;
+    /* Darker logo text */
+    text-shadow: 0 0 5px rgba(0, 255, 200, 0.5);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    color: #333333;
+    /* Dark link text */
+    margin: 0 15px;
+    padding: 8px 12px;
+    font-size: 1.1em;
+    border-radius: 6px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-links li a:hover {
+    background-color: #e0f8f0;
+    /* Very light accent background on hover */
+    color: #00ffc8;
+}
+
+.auth-buttons .nav-btn {
+    background-color: transparent;
+    border: 1px solid #00ffc8;
+    color: #00ffc8;
+    padding: 8px 15px;
+    margin-left: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Consolas', monospace;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.auth-buttons .nav-btn:hover {
+    background-color: #00ffc8;
+    color: #ffffff;
+    /* White text on hover */
+    box-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+}
+
+.auth-buttons .primary-nav-btn {
+    background-color: #00ffc8;
+    color: #ffffff;
+}
+
+.auth-buttons .primary-nav-btn:hover {
+    background-color: #00e5b0;
+    border-color: #00e5b0;
+    color: #ffffff;
+}
+
+
+/* --- Header / Hero Section (Hacker Background) --- */
+.hero-section {
+    /* Kept the background image and dark overlay for a strong visual impact */
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?fit=crop&w=1500&q=80') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    padding: 120px 0;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.hero-container {
+    max-width: 900px;
+    padding: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    /* Very light, transparent overlay */
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(0, 255, 200, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+.profile-pic {
+    border: 5px solid #00ffc8;
+    box-shadow: 0 0 20px rgba(0, 255, 200, 0.8);
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 30px;
+    opacity: 0;
+    transform: scale(0.5);
+    animation: bounceIn 1s ease-out forwards;
+}
+
+.main-heading {
+    font-size: 4em;
+    color: #00ffc8;
+    text-shadow: 0 0 15px #00ffc8;
+    margin-bottom: 15px;
+}
+
+.tagline {
+    font-size: 2.2em;
+    color: #ffffff;
+    /* White text for tagline on dark background */
+    height: 2.2em;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.tagline .cursor {
+    color: #00ffc8;
+    margin-left: 8px;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.sub-heading {
+    color: #cccccc;
+    /* Light gray for sub-heading */
+    font-size: 1.8em;
+    border-bottom: none;
+    margin-bottom: 20px;
+}
+
+.contact-info {
+    margin-bottom: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.contact-info span {
+    color: #ffffff;
+    /* White text for contact info on dark background */
+    font-size: 1.1em;
+    white-space: nowrap;
+}
+
+.contact-info a {
+    color: #00ffc8;
+}
+
+.hero-btn {
+    background-color: #00ffc8;
+    color: #333333;
+    /* Dark text on button */
+    border: 2px solid #00ffc8;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    margin-top: 5px;
+    border-radius: 50px;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.hero-btn:hover {
+    background-color: transparent;
+    color: #00ffc8;
+    box-shadow: 0 0 20px #00ffc8;
+    transform: translateY(-5px);
+}
+
+/* --- Section Styling with Animated Boxes --- */
+section {
+    padding: 80px 0;
+    border-top: 1px solid #e0e0e0;
+    /* Light border */
+}
+
+section:nth-child(even) {
+    background-color: #f0f0f0;
+    /* Light secondary background */
+}
+
+.section-description {
+    text-align: center;
+    font-size: 1.1em;
+    color: #666666;
+    /* Medium dark gray */
+    margin-bottom: 50px;
+}
+
+.neon-hr {
+    border: none;
+    border-top: 2px dashed #00ffc8;
+    width: 60%;
+    margin: 40px auto;
+    opacity: 0.8;
+}
+
+/* Animated Box Styling for Content Containers (Cards) */
+.animated-box {
+    background-color: #ffffff;
+    /* White card background */
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 255, 200, 0.4);
+    /* Stronger accent border */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.animated-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 255, 200, 0.4);
+}
+
+/* About Me Section */
+.about-content p {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    text-align: justify;
+    color: #333333;
+    /* Dark text */
+}
+
+.about-section .story {
+    margin-top: 40px;
+    padding: 25px;
+    border-left: 5px solid #00ffc8;
+    background-color: #e8fcf5;
+    /* Very light accent background */
+    box-shadow: 0 0 15px rgba(0, 255, 200, 0.1);
+}
+
+/* Objective Section */
+.objective-content {
+    text-align: center;
+}
+
+.objective-content p {
+    font-size: 1.2em;
+    margin-bottom: 25px;
+    color: #333333;
+}
+
+.highlight-objective {
+    color: #ff8c00;
+    /* Use a strong contrasting color like Orange */
+    font-weight: bold;
+    font-style: italic;
+    font-size: 1.3em;
+}
+
+/* Skills Section */
+.skill-group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.skills-section ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.skills-section li {
+    margin-bottom: 12px;
+    font-size: 1.1em;
+    color: #333333;
+    /* Dark text */
+    position: relative;
+    padding-left: 25px;
+}
+
+.skills-section li::before {
+    content: '\2022';
+    color: #00ffc8;
+    font-size: 1.5em;
+    position: absolute;
+    left: 0;
+    top: -5px;
+}
+
+/* Skill Bars */
+.skill-bars-container {
+    margin-bottom: 50px;
+}
+
+.skill-name {
+    color: #333333;
+    /* Dark text for skill name */
+    font-size: 1.1em;
+}
+
+.bar-container {
+    background-color: #e0e0e0;
+    /* Light gray background */
+    height: 30px;
+    border-radius: 15px;
+}
+
+.bar-progress {
+    background-color: #00ffc8;
+    color: #333333;
+    /* Dark text inside progress bar */
+    text-align: right;
+    padding-right: 15px;
+    line-height: 30px;
+    border-radius: 15px 0 0 15px;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Skills Showcase Section (2x2 Grid) --- */
+.skills-showcase-section {
+    padding: 80px 0;
+    text-align: center;
+    background-color: #f0f0f0;
+    /* Light secondary background */
+}
+
+.skills-grid {
+    /* Set up a 2x2 grid by default */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* Two equal columns */
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.skill-item {
+    background-color: #ffffff;
+    /* White card background */
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 255, 200, 0.4);
+    text-align: center;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.skill-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0, 255, 200, 0.5);
+}
+
+.skill-item img {
+    max-width: 100%;
+    height: 180px;
+    width: 100%;
+    object-fit: contain;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    background-color: #e8fcf5;
+    /* Very light accent background for image area */
+    padding: 10px;
+    border: 2px solid #00ffc8;
+    box-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+}
+
+.skill-item h3 {
+    color: #00ffc8;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+}
+
+.skill-item p {
+    color: #666666;
+    font-size: 1em;
+    line-height: 1.5;
+}
+
+/* Resume Section */
+.experience-block,
+.education-block {
+    background-color: #ffffff;
+    /* White card background */
+    border: 1px solid rgba(0, 255, 200, 0.4);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.resume-section h3 {
+    color: #00ffc8;
+    border-bottom: 2px dashed #00ffc8;
+    padding-bottom: 8px;
+}
+
+.resume-section li {
+    border-left: 3px solid #00ffc8;
+    color: #333333;
+    padding-left: 15px;
+    margin-bottom: 10px;
+}
+
+.resume-section .note {
+    color: #ff8c00;
+    /* Orange highlight */
+    font-style: normal;
+    font-weight: bold;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #f0f0f0;
+    /* Changed to Light Background */
+    color: #333333;
+    /* Dark text for light background */
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+    padding: 50px 0 30px;
+}
+
+.personal-details li {
+    color: #000000;
+    /* Changed to Black text */
+}
+
+footer h3 {
+    color: #00ffc8;
+}
+
+footer p {
+    color: #333333;
+    /* Changed to Dark Gray */
+    margin-top: 30px;
+}
+
+footer .fa-heart {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* --- Scroll to Top Button --- */
+#scrollToTopBtn {
+    background-color: #00ffc8;
+    color: #333333;
+    box-shadow: 0 4px 15px rgba(0, 255, 200, 0.8);
+    bottom: 30px;
+    right: 30px;
+    padding: 18px;
+    font-size: 20px;
+    border-radius: 50%;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+#scrollToTopBtn:hover {
+    background-color: #00e5b0;
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 255, 200, 1);
+}
+
+/* --- Modal (Login/Register Popup) Styling --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+    /* Lighter backdrop */
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: #ffffff;
+    /* White modal background */
+    margin: auto;
+    padding: 40px;
+    border: 1px solid #00ffc8;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 0 30px rgba(0, 255, 200, 0.7);
+    position: relative;
+    animation: fadeInModal 0.5s ease-out;
+}
+
+@keyframes fadeInModal {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.close-button {
+    color: #333333;
+    /* Dark close button */
+    font-size: 30px;
+    font-weight: bold;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    cursor: pointer;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #00ffc8;
+    transform: rotate(90deg);
+}
+
+.auth-form {
+    display: none;
+    text-align: center;
+}
+
+.auth-form.active-form {
+    display: block;
+}
+
+.auth-form h2 {
+    color: #00ffc8;
+    font-size: 2.2em;
+    margin-bottom: 30px;
+    border-bottom: none;
+    text-shadow: 0 0 10px rgba(0, 255, 200, 0.3);
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    /* Changed input background to a slightly darker, more defined light gray */
+    background-color: #e8e8e8;
+    /* Changed from #f0f0f0 for better contrast */
+    border-radius: 5px;
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    /* Increased border contrast slightly */
+    border: 1px solid #b0b0b0;
+    /* Changed from #cccccc */
+    transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+
+/* Focus effect: change border to neon color and background to white */
+.input-group:focus-within {
+    border-color: #00ffc8;
+    box-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+    background-color: #ffffff;
+    /* Make active field white for clear focus */
+}
+
+.input-group i {
+    color: #00ffc8;
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+.input-group input[type="text"],
+.input-group input[type="email"],
+.input-group input[type="password"] {
+    flex-grow: 1;
+    border: none;
+    background: transparent;
+    color: #333333;
+    /* Solid dark text in input for readability (No Change) */
+    padding: 5px 0;
+    font-size: 1em;
+    outline: none;
+}
+
+.input-group input[type="text"]::placeholder,
+.input-group input[type="email"]::placeholder,
+.input-group input[type="password"]::placeholder {
+    color: #777777;
+    /* Darker placeholder for better visibility (Changed from #999999) */
+}
+
+/* For Firstname/Lastname in Sign Up */
+.auth-form #registerForm .input-group input:first-child {
+    margin-right: 10px;
+}
+
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    margin-bottom: 25px;
+    color: #333333;
+    /* Solid dark text for form options (Changed from #666666) */
+}
+
+.form-options input[type="checkbox"] {
+    margin-right: 5px;
+    accent-color: #00ffc8;
+}
+
+.form-options a {
+    color: #00ffc8;
+    /* Ensure link color is neon */
+}
+
+
+.auth-btn {
+    background-color: #00ffc8;
+    color: #333333;
+    /* Dark text on button (No Change) */
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 15px;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.auth-btn:hover {
+    background-color: #00e5b0;
+    box-shadow: 0 0 15px rgba(0, 255, 200, 0.5);
+}
+
+.toggle-text {
+    margin-top: 25px;
+    font-size: 0.95em;
+    color: #333333;
+    /* Solid dark text for toggle text (Changed from #666666) */
+}
+
+.toggle-text a {
+    font-weight: bold;
+    color: #00ffc8;
+    /* Ensure link color is neon */
+}
+
+/* Animation for sections on scroll */
+/* These styles will be applied by JavaScript */
+.animated-section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animated-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Specific animations for header elements */
+.fade-in {
+    animation: fadeIn 1.5s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.bounce-in {
+    animation: bounceIn 1s ease-out forwards;
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+    80% {
+        opacity: 1;
+        transform: scale(0.95);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.slide-up {
+    animation: slideUp 1s ease-out forwards;
+    opacity: 0;
+    transform: translateY(50px);
+    animation-delay: 0.5s;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .navbar .nav-container {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        margin: 15px 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links li a {
+        margin: 5px 10px;
+    }
+
+    .auth-buttons {
+        margin-top: 10px;
+    }
+
+    .hero-section {
+        padding: 80px 0;
+        min-height: 80vh;
+    }
+
+    .main-heading {
+        font-size: 3em;
+    }
+
+    .tagline {
+        font-size: 1.6em;
+        height: 1.6em;
+    }
+
+    .sub-heading {
+        font-size: 1.4em;
+    }
+
+    .profile-pic {
+        width: 150px;
+        height: 150px;
+    }
+
+    h2.section-title {
+        font-size: 2em;
+        margin-bottom: 40px;
+    }
+
+    .skill-group-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        /* For new skills grid */
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        padding: 30px;
+    }
+
+    /* FIX 1: Ensure modal inputs look good on mobile */
+    .input-group {
+        /* Kept as row, but ensured no extra padding/margin issues */
+        flex-direction: row;
+        align-items: center;
+        padding: 10px 15px;
+    }
+
+    .input-group i {
+        margin-bottom: 0;
+    }
+
+    /* FIX 2: Explicitly adjust register form inputs for better stacking on small screens */
+    .auth-form #registerForm .input-group {
+        /* First Name / Last Name group: Allow them to stack nicely if in one row. If you are using two separate .input-group containers, this isn't needed. */
+        flex-wrap: wrap;
+    }
+
+    .auth-form #registerForm .input-group input {
+        width: 100%;
+        /* Make input fields take full width inside the group */
+        margin-right: 0 !important;
+        /* Remove specific right margin for stacking */
+        margin-bottom: 10px;
+        /* Add space between stacked inputs (like first name/last name if grouped) */
+    }
+
+    .auth-form #registerForm .input-group:last-child input {
+        margin-bottom: 0;
+        /* Remove bottom margin from the last input field in the form */
+    }
+
+    /* Re-apply the special case for first input in register form for horizontal layout (if used) */
+    .auth-form #registerForm .input-group input:first-child {
+        margin-right: 0;
+        /* Removed this from 10px to 0 for vertical stacking */
+        margin-bottom: 10px;
+        /* Added a small margin to separate if stacked */
+    }
+
+
+    /* FIX 3: Footer adjustment for mobile view (Image 6.JPG issue) */
+    footer .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .personal-details {
+        margin-bottom: 20px;
+    }
+}
